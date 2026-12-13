@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RuangUI — Belajar UI/UX & CSS</title>
+    <meta
+      name="description"
+      content="Belajar desain antarmuka dan CSS dari nol lewat modul visual, kuis, dan latihan interaktif berbahasa Indonesia."
+    />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/jakarta.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="interaksi.css" />
+    <script>
+      try {
+        if (localStorage.getItem('ruangui-mode') === 'gelap')
+          document.documentElement.dataset.mode = 'gelap';
+      } catch {}
+    </script>
+    <script defer src="pustaka.js"></script>
+    <script defer src="materi.js"></script>
+    <script defer src="icons.js"></script>
+    <script defer src="latihan.js"></script>
+    <script defer src="lanjutan.js"></script>
+    <script defer src="eksplorasi.js"></script>
+    <script defer src="progres.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a
+      class="skip"
+      href="#utama"
+      onclick="
+        event.preventDefault();
+        document.querySelector('main').focus();
+      "
+      >Langsung ke konten</a
+    >
+    <header></header>
+    <main id="utama" tabindex="-1" class="wrap"></main>
+    <footer class="wrap"></footer>
+    <dialog id="pop"></dialog>
+    <div id="toast" role="status"></div>
+    <noscript>Aktifkan JavaScript untuk membaca materi dan menggunakan Playground.</noscript>
+  </body>
+</html>
