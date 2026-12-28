@@ -42,7 +42,7 @@ function build(dest, env) {
     ? `<meta name="ruang-url" content="${url}"><meta name="ruang-key" content="${key}"><script defer src="supabase.js"></script>`
     : '';
   if (!index.includes('<!-- ruang-config -->')) throw new Error('Konfigurasi HTML tidak ditemukan');
-  fs.writeFileSync(path.join(dest, 'index.html'), index.replace('<!-- ruang-config -->', config));
+  fs.writeFileSync(path.join(dest, 'index.html'), index.replace(/^[ \t]*<!-- ruang-config -->/m, config));
   return enabled;
 }
 if (require.main === module) {
