@@ -9,3 +9,7 @@ test-results/
 
 # Hindari membagikan arsip aplikasi
 *.zip
+
+dist/
+supabase/.temp/
+supabase/.branches/

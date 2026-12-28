@@ -1,16 +1,21 @@
 {
   "name": "ruangui-belajaryu",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
   "description": "Materi UI/UX dan latihan CSS berbahasa Indonesia",
   "scripts": {
-    "test": "node tests/app.cjs && node tests/exam.cjs"
+    "test": "node tests/database.cjs && node tests/app.cjs && node tests/exam.cjs && node tests/account.cjs",
+    "build": "node scripts/build.cjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
     "jsdom": "^26.1.0",
     "postcss": "^8.5.35"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.121.0"
   }
 }

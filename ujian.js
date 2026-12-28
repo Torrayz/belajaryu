@@ -189,11 +189,11 @@ function examHub(topic) {
  <label class="examField">Topik<select id="subject"><option value="-1">Semua topik</option>${examTopics.map((t, i) => `<option value="${i}">${t}</option>`).join('')}</select>${icon('down', 16)}</label>
  <fieldset class="examCount"><legend>Jumlah soal</legend><div id="lengths"></div></fieldset>
  <label class="timeChoice"><input type="checkbox" id="timed"><span><strong>Gunakan batas waktu</strong><small id="timeHint"></small></span></label>
- <button class="btn primary" id="startExam">${icon('play', 17)}Mulai ujian</button><p class="examNote">Setiap soal bernilai satu poin. Pilihan jamak harus lengkap dan tepat. Nilai latihan disimpan di browser ini.</p>`
+ <button class="btn primary" id="startExam">${icon('play', 17)}Mulai ujian</button><p class="examNote">Setiap soal bernilai satu poin. Pilihan jamak harus lengkap dan tepat. <span data-cloud-state>${syncMessage()}</span></p>`
  }
- </section><div class="exSide">
+ </section><div class="exSide"><a class="rankLink" href="#peringkat">${icon('trophy', 24)}<span>Peringkat mingguan<small>Lima soal baru setiap hari</small></span>→</a>
  <section class="examPanel today"><span class="sub">${icon('trophy', 21)}Tantangan harian</span><h3>Lima soal, lima topik</h3><p>Soal berganti setiap hari. Coba tanpa batas waktu.</p>${doneToday ? `<a class="btn alt slim" href="#ujian/hasil/${doneToday.start}">Lihat nilai hari ini · ${examStats(doneToday).score}</a>` : current ? 'Selesaikan sesi aktif untuk memulai tantangan.' : '<button id="daily" class="btn alt slim">Coba tantangan</button>'}</section>
- <section class="examPanel history"><h3>Riwayat ujian</h3>${latest ? `<p>Nilai tertinggi ${best}/100 · ${history.length} sesi tersimpan</p><div class="historyList">${history.map((s) => `<a href="#ujian/hasil/${s.start}"><span>${examLabel(s)}<small>${examDate(s.end)} · ${s.items.length} soal</small></span><strong>${examStats(s).score}</strong></a>`).join('')}</div>` : '<p>Setelah ujian pertama, nilai dan pembahasanmu muncul di sini. Hingga 30 sesi tersimpan di browser ini.</p>'}</section></div></div>`;
+ <section class="examPanel history"><h3>Riwayat ujian</h3>${latest ? `<p>Nilai tertinggi ${best}/100 · ${history.length} sesi tersimpan</p><div class="historyList">${history.map((s) => `<a href="#ujian/hasil/${s.start}"><span>${examLabel(s)}<small>${examDate(s.end)} · ${s.items.length} soal</small></span><strong>${examStats(s).score}</strong></a>`).join('')}</div>` : '<p>Setelah ujian pertama, nilai dan pembahasanmu muncul di sini. Riwayat menyimpan 30 sesi terbaru.</p>'}</section></div></div>`;
   if (current) {
     $('#abandon').onclick = () => {
       show(
@@ -262,9 +262,12 @@ function takeExam(s) {
     const metrics = examStats(s);
     $('#examCount').textContent = metrics.answered + ' dari ' + metrics.total + ' terjawab';
     $('#examProgress').value = metrics.answered;
-    $('#saveNote').textContent = persistent
-      ? 'Jawaban otomatis tersimpan di browser ini.'
-      : 'Penyimpanan browser tidak tersedia. Tetap di halaman ini.';
+    $('#saveNote').toggleAttribute('data-cloud-state', !!cloud.member);
+    $('#saveNote').textContent = cloud.member
+      ? syncMessage()
+      : persistent
+        ? 'Jawaban otomatis tersimpan di browser ini.'
+        : 'Penyimpanan browser tidak tersedia. Tetap di halaman ini.';
     $('#numberGrid').innerHTML = s.items
       .map(
         (it, i) =>
