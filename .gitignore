@@ -10,6 +10,20 @@ test-results/
 # Hindari membagikan arsip aplikasi
 *.zip
 
+# Keluaran lokal serta berkas konfigurasi dan data privat
 dist/
-supabase/.temp/
-supabase/.branches/
+*.sql
+*.sql.*
+*.dump
+*.backup
+*.sqlite*
+*.db
+*.patch
+*.pem
+*.key
+*.tar*
+private/
+pribadi/
+database/
+supabase/
+.env

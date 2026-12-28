@@ -13,14 +13,12 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="interaksi.css" />
     <link rel="stylesheet" href="ujian.css" />
-    <link rel="stylesheet" href="akun.css" />
     <script>
       try {
         if (localStorage.getItem('ruangui-mode') === 'gelap')
           document.documentElement.dataset.mode = 'gelap';
       } catch {}
     </script>
-    <!-- ruang-config -->
     <script defer src="pustaka.js"></script>
     <script defer src="materi.js"></script>
     <script defer src="icons.js"></script>
@@ -32,7 +30,6 @@
     <script defer src="ujian.js"></script>
     <script defer src="lab.js"></script>
     <script defer src="progres.js"></script>
-    <script defer src="akun.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body>
@@ -46,7 +43,6 @@
       >Langsung ke konten</a
     >
     <header></header>
-    <a href="#akun" id="cloudWarning" hidden></a>
     <main id="utama" tabindex="-1" class="wrap"></main>
     <footer class="wrap"></footer>
     <dialog id="pop"></dialog>

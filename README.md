@@ -2,6 +2,10 @@
 
 Belajar UI/UX dan CSS dalam bahasa Indonesia. Pilih materi, coba perubahan di Playground, lalu uji pemahamanmu lewat soal kasus, potongan kode, dan perhitungan.
 
+## Akses fitur akun
+
+Repositori ini berisi versi belajar mandiri. Untuk meminta akses ke integrasi akun, sinkronisasi progres, peringkat, atau dashboard admin, [hubungi Torrayz](https://github.com/Torrayz) atau [buka permintaan akses](https://github.com/Torrayz/belajaryu/issues/new?title=Permintaan%20akses%20fitur%20akun%20RuangUI). GitHub Issues bisa dibaca publik. Jangan tulis email pribadi, kata sandi, kunci, atau data peserta di sana.
+
 ## Mulai belajar
 
 Buka RuangUI di browser modern. Pilih modul atau mulai dari Eksplorasi.
@@ -13,9 +17,6 @@ Buka RuangUI di browser modern. Pilih modul atau mulai dari Eksplorasi.
 | Lab interaktif | Susun bentuk di enam level Flexbox, perbaiki lima masalah formulir, dan geser nilai LCP, INP, dan CLS untuk menginterpretasikan data contoh. |
 | Playground | Kerjakan 22 tantangan menggunakan kode atau kontrol visual. Cek hasil per syarat, lihat contoh, lalu unduh HTML. Gunakan Eksperimen bebas untuk menyunting isi dan gaya sekaligus. |
 | Ujian | Pilih dari bank 60 soal dalam lima topik atau coba tantangan harian. Periksa penjelasan tiap jawaban dan ulangi soal yang belum dikuasai. |
-| Akun | Masuk lewat Google untuk menyimpan progres dan hasil ujian serta mengatur nama samaran. |
-| Peringkat | Jawab lima soal harian bernilai maksimal 100 poin. Peringkat menghitung total poin tujuh hari terakhir. |
-| Admin | Lihat ringkasan aktivitas, cari peserta, dan moderasi visibilitas peringkat. |
 | Pustaka | Cari 110 istilah dan 92 sumber. Gunakan Ctrl+K atau Cmd+K untuk pencarian global. |
 
 Untuk belajar Flexbox, buka **Eksplorasi → Lab interaktif → Susun Flexbox**. Cocokkan tiga bentuk dengan target. Coba ganti `flex-direction` dari `row` ke `column` dan amati apa yang berubah saat `justify-content` tetap sama. Setelah berhasil, salin CSS dan coba pada komponenmu di Playground.
@@ -30,17 +31,15 @@ Untuk belajar Flexbox, buka **Eksplorasi → Lab interaktif → Susun Flexbox**.
 
 ### Menyimpan progres
 
-Mode tamu menyimpan progres di `localStorage` dengan kunci `ruangui-data`. Jika Supabase sudah dikonfigurasi, login Google mengaktifkan sinkronisasi progres, catatan, draf, sesi aktif, dan 30 hasil ujian terbaru ke akun masing-masing. Pilih **Salin progres tamu** di akun kosong jika ingin membawa progres perangkat sendiri. Tema tetap tersimpan di browser.
-
-Sesi login berlaku di tab yang dipakai. Tunggu penanda **Tersimpan di akun** sebelum menutup tab. Saat dua perangkat menyimpan salinan berbeda, halaman akun meminta peserta memilih salinan yang akan dipertahankan.
+Progres, catatan, draf, sesi aktif, dan 30 hasil ujian terbaru tersimpan di `localStorage` browser pada kunci `ruangui-data`. Tema tersimpan terpisah di `ruangui-mode`. Aplikasi bekerja tanpa akun atau database server. Setiap browser, alamat situs, dan perangkat memiliki penyimpanan sendiri. Menghapus data browser bisa menghilangkan progres.
 
 Gunakan menu profil dan **Unduh progres** untuk membuat salinan JSON, kemudian **Pulihkan progres** di perangkat lain untuk membacanya kembali. Pemulihan menggantikan data lama setelah konfirmasi. Hindari membagikan berkas berisi catatan pribadi. Browser dapat membatasi penyimpanan saat membuka berkas lokal.
 
-Kuis dan ujian latihan diperiksa di browser. Poin peringkat hanya berasal dari putaran yang dibuat dan dinilai server. Setiap peserta memperoleh satu kesempatan per hari WIB dan tetap privat sampai memilih tampil. Daftar peserta hanya bisa dilihat anggota yang masuk.
+Ujian ditujukan untuk latihan mandiri. Kunci jawaban dan pemeriksa ada di JavaScript. Penilaian resmi membutuhkan pemeriksaan jawaban dan penyimpanan hasil di server.
 
 ## Pengembangan
 
-Lihat [panduan Supabase dan Google](supabase/README.md) untuk migrasi, callback OAuth, pengaturan admin, serta build produksi. Tanpa konfigurasi Supabase, situs berjalan dalam mode tamu. Rute utama meliputi `#akun`, `#peringkat`, `#admin`, `#ujian`, dan `#eksplorasi/lab/flex`. Terbitkan hanya isi `dist/`.
+Untuk hosting statis, jalankan `npm run build` dan terbitkan hanya isi `dist/`. Rute memakai fragmen URL seperti `#ujian`, `#eksplorasi/lab/flex` dan `#playground/responsif`.
 
 | Berkas | Peran |
 | --- | --- |
@@ -49,9 +48,6 @@ Lihat [panduan Supabase dan Google](supabase/README.md) untuk migrasi, callback 
 | `eksplorasi.js`, `lab.js` | Kasus desain, kartu hafalan, Studio gaya, dan Lab interaktif |
 | `soal.js`, `ujian.js` | Bank soal, pengacakan, penilaian, dan riwayat ujian |
 | `progres.js` | Validasi data, unduhan, dan pemulihan progres |
-| `akun.js`, `akun.css` | Login Google, sinkronisasi, peringkat, dan dashboard admin |
-| `supabase/migrations/` | Tabel privat, aturan akses, dan penilaian putaran harian |
-| `scripts/build.cjs` | Perakitan aset situs dan konfigurasi SDK Supabase |
 | `app.js`, `icons.js` | Navigasi, pencarian, dan tampilan materi |
 | `style.css`, `interaksi.css`, `ujian.css` | Tema, tata letak responsif, dan interaksi |
 
@@ -59,7 +55,7 @@ Pertahankan urutan ID materi, soal, dan opsi lama agar hasil serta cadangan lama
 
 ### Pengujian
 
-Gunakan Node.js 22 atau lebih baru untuk tes.
+Gunakan Node.js 20 atau lebih baru untuk tes.
 
 ```sh
 npm ci
@@ -67,7 +63,7 @@ npm test
 npm run build
 ```
 
-Tes PostgreSQL lokal memakai PGlite dan simulasi identitas Supabase. Alur OAuth dan sinkronisasi menggunakan SDK Supabase dengan respons HTTP simulasi. Login langsung ke Google perlu diuji pada proyek yang sudah terhubung. Tes lain memakai jsdom dan PostCSS untuk memeriksa navigasi, solusi CSS, kontrol visual, eksplorasi, semua soal ujian, hitung mundur, pemulihan sesi, ekspor, dan penyimpanan. Simulator Core Web Vitals menggunakan data contoh. Pengukuran performa situs sesungguhnya memerlukan alat seperti PageSpeed Insights.
+Tes memakai jsdom dan PostCSS untuk memeriksa navigasi, solusi CSS, kontrol visual, eksplorasi, semua soal ujian, hitung mundur, pemulihan sesi, ekspor, dan penyimpanan. Simulator Core Web Vitals menggunakan data contoh. Pengukuran performa situs sesungguhnya memerlukan alat seperti PageSpeed Insights.
 
 Saat menguji di browser, buka halaman utama pada lebar 320px, 768px, dan 1280px. Uji navigasi dengan Tab dan tema gelap. Pada latihan Grid responsif, periksa satu kolom pada 320px serta dua kolom pada 480px dan 640px. Periksa hasil HTML dari Playground, coba ujian dengan batas waktu, muat ulang halaman, lalu pulihkan progres dari berkas cadangan.
 

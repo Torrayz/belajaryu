@@ -69,13 +69,11 @@ function bindStudy() {
   $('#backup').onclick = exportStudy;
   $('#restoreFile').onclick = () => $('#chooseFile').click();
   $('#chooseFile').onchange = async (e) => {
-    const owner = cloud.member;
     const f = e.target.files[0];
     if (!f) return;
     try {
       if (f.size > 12000000) throw new Error();
       const raw = JSON.parse(await f.text());
-      if (owner !== cloud.member) return;
       if (
         raw?.version !== 1 ||
         raw.app !== 'RuangUI' ||
@@ -91,16 +89,14 @@ function bindStudy() {
       );
       $('#cancelRestore').onclick = profile;
       $('#confirmRestore').onclick = () => {
-        if (owner !== cloud.member) return;
         try {
-          if (!cloud.member) localStorage.setItem('ruangui-data', JSON.stringify(next));
+          localStorage.setItem('ruangui-data', JSON.stringify(next));
         } catch {
           $('p', pop).textContent =
             'Penyimpanan tidak tersedia atau penuh. Progres lama tetap dipertahankan.';
           return;
         }
         state = next;
-        if (cloud.member) queueStudy();
         cat = 'Semua';
         savedOnly = false;
         pop.close();

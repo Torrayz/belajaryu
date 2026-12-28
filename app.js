@@ -31,10 +31,6 @@ try {
   persistent = false;
 }
 function save() {
-  if (cloud.member) {
-    queueStudy();
-    return;
-  }
   try {
     localStorage.setItem('ruangui-data', JSON.stringify(state));
     persistent = true;
@@ -98,7 +94,7 @@ function progress() {
 function header(tab) {
   const dark = document.documentElement.dataset.mode === 'gelap';
   $('header').innerHTML =
-    `<div class="wrap topbar">${brand}<nav aria-label="Navigasi utama">${nav.map(([slug, ico, txt]) => `<a href="#${slug}" ${slug === tab ? 'aria-current="page"' : ''}>${icon(ico)}${txt}</a>`).join('')}</nav><div class="tools">${buttonIcon('search', 'Cari materi (Ctrl K)', 'id="search"', 22)}${buttonIcon(dark ? 'sun' : 'moon', dark ? 'Gunakan tema terang' : 'Gunakan tema gelap', 'id="mode"', 21)}<i></i>${cloud.member ? '' : `<a class="joinLink" href="#akun">${cloudReady ? 'Masuk' : 'Akun'}</a>`}<button class="avatar" id="profil" aria-label="Progres belajarku">${cloud.member ? '<span class="avatarLetter">' + escapeText(cloud.member.handle[0].toUpperCase()) + '</span>' : '<img src="assets/avatar.svg" alt="">'}</button></div></div>`;
+    `<div class="wrap topbar">${brand}<nav aria-label="Navigasi utama">${nav.map(([slug, ico, txt]) => `<a href="#${slug}" ${slug === tab ? 'aria-current="page"' : ''}>${icon(ico)}${txt}</a>`).join('')}</nav><div class="tools">${buttonIcon('search', 'Cari materi (Ctrl K)', 'id="search"', 22)}${buttonIcon(dark ? 'sun' : 'moon', dark ? 'Gunakan tema terang' : 'Gunakan tema gelap', 'id="mode"', 21)}<i></i><button class="avatar" id="profil" aria-label="Progres belajarku"><img src="assets/avatar.svg" alt=""></button></div></div>`;
   $('#search').onclick = searchAll;
   $('#profil').onclick = profile;
   $('#mode').onclick = () => {
@@ -111,12 +107,12 @@ function header(tab) {
     $('#mode').focus();
   };
   $('footer').innerHTML =
-    `${brand}<span>Diadaptasi dari Panduan Visual UI & Frontend untuk Torrayz.</span><a href="#peringkat">Peringkat</a><a href="#referensi">Sumber belajar</a>`;
+    `${brand}<span>Diadaptasi dari Panduan Visual UI & Frontend untuk Torrayz.</span><a href="#referensi">Sumber belajar</a>`;
 }
 function profile() {
   show(
     'Progres belajarku',
-    `${accountLinks()}${progress()}<p>${state.labs.length} dari ${labs.filter((x) => x.controls.length).length} latihan CSS selesai. <span data-cloud-state>${syncMessage()}</span></p><div class="jump"><a href="#ujian">${state.exam.history.length} hasil ujian</a><a href="#eksplorasi/lab/audit">${state.lab.audit.length}/5 perbaikan UX</a><a href="#eksplorasi/lab/flex">${state.lab.flex.length}/6 Flexbox</a><a href="#eksplorasi/pilih">${Object.keys(state.answers).length}/${cases.length} kasus</a><a href="#eksplorasi/kartu">${state.known.length}/${terms.length} istilah</a></div><div class="exporttools"><button class="btn alt slim" id="backup">${icon('download', 16)}Unduh progres</button><button class="btn alt slim" id="restoreFile">Pulihkan progres</button><input type="file" id="chooseFile" accept=".json,application/json"></div><div class="results">${modules.map(([name], i) => `<a href="#materi/${pending(i)}"><img alt="" src="assets/m${i}.svg" style="background:${modules[i][3]}"><b>${name}</b><small>${countMod(i)} / 3</small></a>`).join('')}</div><button class="btn primary" id="saved">${icon('mark', 17)}Tersimpan (${state.saved.length})</button>`,
+    `${progress()}<p>${state.labs.length} dari ${labs.filter((x) => x.controls.length).length} latihan CSS selesai. ${persistent ? 'Progres, modul tersimpan, dan kode latihan disimpan di browser ini.' : 'Penyimpanan diblokir. Progres hanya tersedia dalam sesi ini.'}</p><div class="jump"><a href="#ujian">${state.exam.history.length} hasil ujian</a><a href="#eksplorasi/lab/audit">${state.lab.audit.length}/5 perbaikan UX</a><a href="#eksplorasi/lab/flex">${state.lab.flex.length}/6 Flexbox</a><a href="#eksplorasi/pilih">${Object.keys(state.answers).length}/${cases.length} kasus</a><a href="#eksplorasi/kartu">${state.known.length}/${terms.length} istilah</a></div><div class="exporttools"><button class="btn alt slim" id="backup">${icon('download', 16)}Unduh progres</button><button class="btn alt slim" id="restoreFile">Pulihkan progres</button><input type="file" id="chooseFile" accept=".json,application/json"></div><div class="results">${modules.map(([name], i) => `<a href="#materi/${pending(i)}"><img alt="" src="assets/m${i}.svg" style="background:${modules[i][3]}"><b>${name}</b><small>${countMod(i)} / 3</small></a>`).join('')}</div><button class="btn primary" id="saved">${icon('mark', 17)}Tersimpan (${state.saved.length})</button>`,
   );
   bindStudy();
   $('#saved').onclick = () => {
@@ -326,8 +322,6 @@ function searchAll() {
   const q = $('input', pop);
   q.focus();
   const links = [
-    ['Peringkat mingguan', 'Kompetisi', '#peringkat', 'leaderboard tantangan poin'],
-    ['Akun belajar', 'Profil', '#akun', 'masuk google nama samaran sinkronisasi'],
     ['Ujian dan tantangan harian', 'Ujian', '#ujian', 'soal latihan pertanyaan ujian tes'],
     ['Susun Flexbox', 'Lab', '#eksplorasi/lab/flex', 'game puzzle flex arah'],
     ['Bedah formulir', 'Lab', '#eksplorasi/lab/audit', 'audit aksesibilitas'],
@@ -416,18 +410,15 @@ function title(txt) {
   document.title = txt + ' · RuangUI';
 }
 function route() {
-  if (cloud.starting) return;
   cleanup();
   cleanup = () => {};
   pop.close();
   let [page, part, origin] = location.hash.slice(1).split('/');
   let tab = nav.some(([n]) => n === page) ? page : 'belajar';
   if (page === 'referensi') tab = 'glosarium';
-  if (page === 'peringkat') tab = 'ujian';
   header(tab);
   main.className = 'wrap ' + tab;
-  if (['akun', 'admin', 'peringkat'].includes(page)) authScreen(page);
-  else if (page === 'materi' && part && lessons[Number(part)]) readLesson(+part);
+  if (page === 'materi' && part && lessons[Number(part)]) readLesson(+part);
   else if (page === 'ujian') examPage(part, origin);
   else if (page === 'eksplorasi') explore(part, origin);
   else if (page === 'playground') playground(part, origin);
@@ -451,4 +442,4 @@ document.addEventListener('keydown', (e) => {
   }
 });
 window.addEventListener('hashchange', route);
-startAccount();
+route();
