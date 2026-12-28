@@ -95,13 +95,15 @@ const exploreModes = [
   ['pilih', 'Pilih desain', 'layers'],
   ['studio', 'Studio gaya', 'sliders'],
   ['kartu', 'Kartu istilah', 'dictionary'],
+  ['lab', 'Lab interaktif', 'grid'],
 ];
-function explore(part) {
+function explore(part, tool) {
   const mode = exploreModes.some(([slug]) => slug === part) ? part : 'pilih';
   title('Eksplorasi');
   main.innerHTML = `<div class="exbar between"><h1>Eksplorasi</h1><div class="exnav">${exploreModes.map(([slug, name, ico]) => `<a href="#eksplorasi/${slug}" ${mode === slug ? 'aria-current="page"' : ''}>${icon(ico, 18)}${name}</a>`).join('')}</div></div><section id="activity"></section>`;
   if (mode === 'pilih') compareUI();
   else if (mode === 'studio') studio();
+  else if (mode === 'lab') interactiveLab(tool);
   else flashCards();
 }
 function compareUI() {

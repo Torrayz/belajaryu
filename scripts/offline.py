@@ -6,14 +6,18 @@ ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE = ROOT / "ruangui-offline.zip"
 FILES = [
     "index.html", "style.css", "interaksi.css", "icons.js", "app.js", "materi.js",
-    "pustaka.js", "latihan.js", "lanjutan.js", "eksplorasi.js", "progres.js"
+    "pustaka.js", "latihan.js", "lanjutan.js", "eksplorasi.js", "progres.js",
+    "pendalaman.js", "soal.js", "lab.js", "ujian.js", "ujian.css"
 ]
 GUIDE = """RuangUI
 Belajar UI/UX dan CSS
 
 Ekstrak seluruh folder RuangUI dan buka index.html di browser modern.
 Untuk memulai, pilih Dasar UI/UX atau buka Eksplorasi.
+Buka Lab interaktif untuk latihan Flexbox, formulir, dan performa.
 
+Menu Ujian memuat soal acak, sesi harian, hasil, dan pembahasan.
+Ujian ini untuk latihan mandiri. Nilainya tersimpan di perangkat.
 Di Playground, pilih satu latihan. Edit tab CSS atau gunakan tab Visual,
 lalu tekan Cek hasil. Untuk membuat halaman sendiri, pilih Eksperimen bebas.
 Unduh hasil HTML menyimpan salinan latihan yang sedang kamu kerjakan.
@@ -25,7 +29,7 @@ Gunakan menu profil dan Unduh progres untuk membuat cadangan.
 Simpan berkas cadangan dengan aman karena berisi catatan dan kode milikmu.
 
 Materi diadaptasi dari Panduan Visual UI & Frontend untuk Torrayz.
-Referensi tambahan tersedia di menu Referensi. Lisensi Plus Jakarta Sans
+Referensi tambahan tersedia di menu Pustaka → Referensi. Lisensi Plus Jakarta Sans
 disertakan di dalam folder assets.
 """
 

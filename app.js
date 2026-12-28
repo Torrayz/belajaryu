@@ -15,8 +15,8 @@ const nav = [
   ['belajar', 'book', 'Belajar'],
   ['eksplorasi', 'compass', 'Eksplorasi'],
   ['playground', 'code', 'Playground'],
-  ['glosarium', 'dictionary', 'Glosarium'],
-  ['referensi', 'books', 'Referensi'],
+  ['ujian', 'trophy', 'Ujian'],
+  ['glosarium', 'books', 'Pustaka'],
 ];
 let cat = 'Semua',
   savedOnly = false,
@@ -69,6 +69,7 @@ async function copyIt(str) {
 }
 function show(title, html, cls = '') {
   pop.className = cls;
+  pop.setAttribute('aria-label', title);
   pop.innerHTML = `<div class="between"><h2>${title}</h2>${buttonIcon('close', 'Tutup', 'data-close')}</div>${html}`;
   if (!pop.open) pop.showModal();
   $('[data-close]', pop).onclick = () => pop.close();
@@ -111,7 +112,7 @@ function header(tab) {
 function profile() {
   show(
     'Progres belajarku',
-    `${progress()}<p>${state.labs.length} dari ${labs.filter((x) => x.controls.length).length} latihan CSS selesai. ${persistent ? 'Progres, modul tersimpan, dan kode latihan disimpan di browser ini.' : 'Penyimpanan diblokir. Progres hanya tersedia dalam sesi ini.'}</p><div class="jump"><a href="#eksplorasi/pilih">${Object.keys(state.answers).length}/${cases.length} kasus</a><a href="#eksplorasi/kartu">${state.known.length}/${terms.length} istilah</a></div><div class="exporttools"><button class="btn alt slim" id="backup">${icon('download', 16)}Unduh progres</button><button class="btn alt slim" id="restoreFile">Pulihkan progres</button><input type="file" id="chooseFile" accept=".json,application/json"></div><div class="results">${modules.map(([name], i) => `<a href="#materi/${pending(i)}"><img alt="" src="assets/m${i}.svg" style="background:${modules[i][3]}"><b>${name}</b><small>${countMod(i)} / 3</small></a>`).join('')}</div><button class="btn primary" id="saved">${icon('mark', 17)}Tersimpan (${state.saved.length})</button>`,
+    `${progress()}<p>${state.labs.length} dari ${labs.filter((x) => x.controls.length).length} latihan CSS selesai. ${persistent ? 'Progres, modul tersimpan, dan kode latihan disimpan di browser ini.' : 'Penyimpanan diblokir. Progres hanya tersedia dalam sesi ini.'}</p><div class="jump"><a href="#ujian">${state.exam.history.length} hasil ujian</a><a href="#eksplorasi/lab/audit">${state.lab.audit.length}/5 perbaikan UX</a><a href="#eksplorasi/lab/flex">${state.lab.flex.length}/6 Flexbox</a><a href="#eksplorasi/pilih">${Object.keys(state.answers).length}/${cases.length} kasus</a><a href="#eksplorasi/kartu">${state.known.length}/${terms.length} istilah</a></div><div class="exporttools"><button class="btn alt slim" id="backup">${icon('download', 16)}Unduh progres</button><button class="btn alt slim" id="restoreFile">Pulihkan progres</button><input type="file" id="chooseFile" accept=".json,application/json"></div><div class="results">${modules.map(([name], i) => `<a href="#materi/${pending(i)}"><img alt="" src="assets/m${i}.svg" style="background:${modules[i][3]}"><b>${name}</b><small>${countMod(i)} / 3</small></a>`).join('')}</div><button class="btn primary" id="saved">${icon('mark', 17)}Tersimpan (${state.saved.length})</button>`,
   );
   bindStudy();
   $('#saved').onclick = () => {
@@ -130,8 +131,8 @@ const matchCat = (i, c) =>
   c === 'Semua' ||
   (c === 'Lanjutan' && i >= 9) ||
   modules[i][1] === c ||
-  (c === 'CSS' && [2, 6, 7, 8, 11].includes(i)) ||
-  (c === 'UI/UX' && [1, 4, 5, 11].includes(i)) ||
+  (c === 'CSS' && [2, 6, 7, 8, 11, 14].includes(i)) ||
+  (c === 'UI/UX' && [1, 4, 5, 11, 13].includes(i)) ||
   (c === 'Aksesibilitas' && [2, 5, 6, 9, 11].includes(i));
 function chips(values, current) {
   return `<div class="chips" role="group" aria-label="Kategori">${values.map((v) => `<button data-cat="${v}" aria-pressed="${current === v}">${v}</button>`).join('')}</div>`;
@@ -139,10 +140,10 @@ function chips(values, current) {
 function home() {
   title('Belajar UI/UX & CSS');
   main.innerHTML = `<section class="hero"><div class="intro"><h1>Belajar UI/UX & <span>CSS<svg viewBox="0 0 120 14" aria-hidden="true"><path d="M2 10Q60-2 118 7Q119 9 115 10Q61 5 4 14Z" fill="currentColor"/></svg></span></h1><p>Pelajari prinsip desain antarmuka dan langsung praktikkan CSS lewat latihan interaktif di browser.</p>
- <div class="actions"><a class="btn primary" href="#materi/${resume()}">${icon('play', 17)}${state.passed.length === lessons.length ? 'Ulangi materi' : state.visited ? 'Lanjut belajar' : 'Mulai belajar'}</a><a class="btn alt" href="#playground">${icon('code', 20)}Buka Playground</a></div></div><a class="heroart" href="#eksplorasi/pilih" aria-label="Coba tantangan Pilih desain"><img src="assets/kawan.svg" alt=""><span>Coba Pilih desain</span></a></section>
+ <div class="actions"><a class="btn primary" href="#materi/${resume()}">${icon('play', 17)}${state.passed.length === lessons.length ? 'Ulangi materi' : state.visited ? 'Lanjut belajar' : 'Mulai belajar'}</a><a class="btn alt" href="#ujian">${icon('trophy', 20)}${state.exam.current ? 'Lanjutkan ujian' : 'Coba ujian'}</a></div></div><a class="heroart" href="#eksplorasi/pilih" aria-label="Coba tantangan Pilih desain"><img src="assets/kawan.svg" alt=""><span>Coba Pilih desain</span></a></section>
  <section class="catalog"><div class="between heading"><h2>Modul belajar</h2>${progress()}</div><div class="between filters">${chips(categories, cat)}
  <div class="views"><button id="fav" aria-pressed="${savedOnly}">${icon('mark', 17, savedOnly)}Tersimpan</button><div class="switch">${buttonIcon('grid', 'Tampilan grid', 'data-layout="grid"', 18)}${buttonIcon('list', 'Tampilan daftar', 'data-layout="list"', 19)}</div></div></div><div id="cards"></div></section>
- <section class="discover">${icon('compass', 35)}<div><h3>Sudah bisa membedakan desain yang mudah dipakai?</h3><p>Bandingkan dua tampilan dan uji pilihanmu dalam 10 situasi sehari-hari.</p></div><a href="#eksplorasi/pilih" class="btn primary">Coba tantangan</a></section>`;
+ <section class="discover">${icon('trophy', 35)}<div><h3>Siap menguji pemahamanmu?</h3><p>Uji lima topik dan pelajari pembahasan dari jawabanmu.</p></div><a href="#ujian" class="btn primary">${state.exam.current ? 'Lanjutkan ujian' : 'Pilih ujian'}</a></section>`;
   $$('[data-cat]').forEach(
     (b) =>
       (b.onclick = () => {
@@ -216,6 +217,8 @@ function cards() {
   bindMarks();
 }
 function examplePanel(l) {
+  if (l.example)
+    return `<details class="guide" open><summary>Contoh penerapan</summary><pre>${escapeText(l.example)}</pre><button class="btn alt slim" id="snippet">${icon('copy', 16)}Salin contoh</button></details>`;
   const lab = labs.find((x) => x.id === l.lab);
   return `<details class="guide"><summary>Contoh CSS · ${lab.title}</summary><p>Perhatikan ${lab.controls.map((c) => ' <code>' + c[1] + '</code>').join(', ')}. Ubah satu nilai di Playground dan amati pengaruhnya.</p><pre>${escapeText(solution(lab))}</pre><button class="btn alt slim" id="snippet">${icon('copy', 16)}Salin CSS</button></details>`;
 }
@@ -229,6 +232,20 @@ function readLesson(id) {
   save();
   title(l.title);
   const isLast = id === lessons.length - 1;
+  const testTopic =
+    id >= 42
+      ? 4
+      : id >= 39 || i === 7
+        ? 3
+        : id >= 36 || i === 3 || i === 8
+          ? 2
+          : [1, 2, 9].includes(i)
+            ? 1
+            : 0;
+  const labRoute = id >= 42 ? 'performa' : id >= 39 ? 'audit' : id >= 36 || i === 1 ? 'flex' : '';
+  const labLabel = { performa: 'Simulator performa', audit: 'Bedah formulir', flex: 'Susun Flexbox' }[
+    labRoute
+  ];
   const compareLesson = [0, 2, 13, 15, 16, 17, 18, 19, 23, 26, 30, 31, 32, 34, 35].includes(id);
   main.innerHTML = `<div class="crumb"><a href="#belajar">Semua modul</a><span>/</span>${modules[i][0]}</div><div class="reader">
  <aside><div class="cover" style="background-color:${modules[i][3]}"><img alt="" src="assets/m${i}.svg">${bookmark(i)}</div><h3>${modules[i][0]}</h3>
@@ -242,9 +259,9 @@ function readLesson(id) {
  <article class="article"><div class="sub">Materi ${(id % 3) + 1} dari 3</div><h1>${l.title}</h1><p>${escapeText(l.intro)}</p>
  ${l.board ? `<figure><button class="diagram" aria-label="Perbesar ilustrasi"><img src="assets/papan/${l.board}.png" alt="${boards[l.board - 1]}"><span>${icon('zoom')}</span></button><figcaption>${boards[l.board - 1]}</figcaption></figure>` : ''}
  <p>${escapeText(l.detail)}</p>${examplePanel(l)}<details><summary>${id === 26 ? 'Templat brief siap pakai' : 'Contoh brief desain'}</summary><p>${escapeText(briefs[l.brief])}</p><button class="btn alt slim" id="copyBrief">${icon('copy', 16)}Salin brief</button></details>
- <div class="practice"><h3>${icon('code', 22)}Coba sendiri</h3><p>${l.practice}</p><div class="actions"><a class="btn primary slim" href="#playground/${l.lab}/${id}">Latihan di Playground</a><a class="try-link" href="#eksplorasi/${compareLesson ? 'pilih' : 'studio'}">${icon('compass', 17)}${compareLesson ? 'Bandingkan desain' : 'Coba Studio gaya'}</a></div></div>
+ <div class="practice"><h3>${icon('code', 22)}Coba sendiri</h3><p>${escapeText(l.practice)}</p><div class="actions"><a class="btn primary slim" href="#playground/${l.lab}/${id}">Latihan di Playground</a><a class="try-link" href="#eksplorasi/${labRoute ? 'lab/' + labRoute : compareLesson ? 'pilih' : 'studio'}">${icon('compass', 17)}${labLabel || (compareLesson ? 'Bandingkan desain' : 'Coba Studio gaya')}</a></div></div>
  <details class="journal"><summary>Catatan latihan${state.notes[id] ? ' · tersimpan' : ''}</summary><label for="note">${id === 26 ? 'Tulis brief tugas akhir di sini. Jelaskan satu alur, perilaku saat gagal, dan cara menguji hasilnya.' : 'Apa yang kamu ubah? Jelaskan dampaknya bagi pengguna dan bagaimana kamu akan mengujinya.'}</label><textarea id="note" placeholder="Tulis hasil pengamatanmu…" rows="5"></textarea><div class="between"><small id="noteStatus">Tersimpan otomatis di browser ini</small><button class="btn alt slim" id="copyNote">Salin</button></div></details>
- <section class="quiz"><div class="sub">Kuis singkat</div><h3>${l.question}</h3><div class="options">${l.options.map((opt, n) => `<button data-choice="${n}">${icon('circle', 19)}${escapeText(opt)}</button>`).join('')}</div><div class="answer" role="status"></div></section>
+ <section class="quiz"><div class="sub">Kuis singkat</div><h3>${escapeText(l.question)}</h3><div class="options">${l.options.map((opt, n) => `<button data-choice="${n}">${icon('circle', 19)}${escapeText(opt)}</button>`).join('')}</div><div class="answer" role="status"></div><a href="#ujian/topik/${testTopic}" class="try-link moreTest">${icon('trophy', 17)}Ujian · ${examTopics[testTopic]}</a></section>
  <h3>Bacaan terkait</h3><div class="related">${l.refs.map((k) => refLink(sources.find((s) => s.id === k))).join('')}</div>
  <div class="pager">${id ? `<a class="btn alt slim" href="#materi/${id - 1}">Sebelumnya</a>` : '<span></span>'}<a class="btn primary slim" href="${isLast ? '#belajar' : '#materi/' + (id + 1)}">${isLast ? 'Semua modul' : id % 3 === 2 ? 'Modul berikutnya' : 'Materi berikutnya'}</a></div></article></div>`;
   bindMarks();
@@ -255,7 +272,7 @@ function readLesson(id) {
         `<img class="zoomed" src="assets/papan/${l.board}.png" alt="${boards[l.board - 1]}">`,
         'wide',
       );
-  $('#snippet').onclick = () => copyIt(solution(labs.find((x) => x.id === l.lab)));
+  $('#snippet').onclick = () => copyIt(l.example || solution(labs.find((x) => x.id === l.lab)));
   $('#copyBrief').onclick = () => copyIt(briefs[l.brief]);
   const note = $('#note');
   note.value = state.notes[id] || '';
@@ -305,6 +322,11 @@ function searchAll() {
   const q = $('input', pop);
   q.focus();
   const links = [
+    ['Ujian dan tantangan harian', 'Ujian', '#ujian', 'soal latihan pertanyaan ujian tes'],
+    ['Susun Flexbox', 'Lab', '#eksplorasi/lab/flex', 'game puzzle flex arah'],
+    ['Bedah formulir', 'Lab', '#eksplorasi/lab/audit', 'audit aksesibilitas'],
+    ['Simulator Core Web Vitals', 'Lab', '#eksplorasi/lab/performa', 'LCP INP CLS performa web'],
+    ...examTopics.map((t, i) => ['Ujian ' + t, 'Ujian', '#ujian/topik/' + i, t]),
     ...exploreModes.map(([k, t]) => [
       t,
       'Eksplorasi',
@@ -348,7 +370,7 @@ function library(gloss, preset) {
   const heading = gloss ? 'Glosarium' : 'Referensi';
   title(heading);
   let filter = 'Semua';
-  main.innerHTML = `<section class="library"><div class="study-head"><h1>${heading}</h1>${gloss ? `<a class="flashlink" href="#eksplorasi/kartu">${icon('layers', 18)}Latihan kartu</a>` : ''}</div><p>${gloss ? `Temukan arti ${terms.length} istilah UI/UX dan CSS beserta materi terkait.` : `Jelajahi ${sources.length} sumber belajar, dokumentasi, dan latihan pilihan.`}</p>
+  main.innerHTML = `<section class="library"><div class="exnav libraryTabs"><a href="#glosarium" ${gloss ? 'aria-current="page"' : ''}>${icon('dictionary', 17)}Glosarium</a><a href="#referensi" ${gloss ? '' : 'aria-current="page"'}>${icon('books', 17)}Referensi</a></div><div class="study-head"><h1>${heading}</h1>${gloss ? `<a class="flashlink" href="#eksplorasi/kartu">${icon('layers', 18)}Latihan kartu</a>` : ''}</div><p>${gloss ? `Temukan arti ${terms.length} istilah UI/UX dan CSS beserta materi terkait.` : `Jelajahi ${sources.length} sumber belajar, dokumentasi, dan latihan pilihan.`}</p>
  ${searchInput(gloss ? 'Cari istilah atau arti…' : 'Cari topik atau penerbit…')}
  ${gloss ? '' : chips(['Semua', 'UI/UX', 'CSS', 'Aksesibilitas', 'Latihan'], filter)}
  <div class="total" role="status"></div><div id="items"></div></section>`;
@@ -393,10 +415,12 @@ function route() {
   pop.close();
   let [page, part, origin] = location.hash.slice(1).split('/');
   let tab = nav.some(([n]) => n === page) ? page : 'belajar';
+  if (page === 'referensi') tab = 'glosarium';
   header(tab);
   main.className = 'wrap ' + tab;
   if (page === 'materi' && part && lessons[Number(part)]) readLesson(+part);
-  else if (page === 'eksplorasi') explore(part);
+  else if (page === 'ujian') examPage(part, origin);
+  else if (page === 'eksplorasi') explore(part, origin);
   else if (page === 'playground') playground(part, origin);
   else if (page === 'referensi' || page === 'glosarium') {
     let q = '';

@@ -1,0 +1,883 @@
+/* Ruang ujian */
+.libraryTabs {
+  width: fit-content;
+  margin-bottom: 26px;
+}
+.moreTest {
+  margin-top: 18px;
+}
+.ujian,
+#labBody {
+  --note: #80500a;
+  overflow-wrap: anywhere;
+}
+[data-mode='gelap'] :is(.ujian, #labBody) {
+  --note: #ffcc7f;
+}
+.examBanner,
+.examTop,
+.examTop a,
+.examTimer,
+.today .sub,
+.answerRow,
+.timeChoice,
+.numInput,
+.levelList,
+.levelList button,
+.toolPicker,
+.historyList a,
+.legend,
+.legend span,
+#flag,
+.topicStats > div,
+.reviewtop label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.examBanner,
+.examTop,
+.topicStats > div,
+.historyList a {
+  justify-content: space-between;
+}
+.examBanner {
+  border-radius: 24px;
+  padding: 16px 6% 16px 4%;
+  margin-bottom: 26px;
+  background:
+    linear-gradient(100deg, #f4efff 12%, #f4efff00 88%),
+    linear-gradient(90deg, #5739b50b 1px, transparent 1px) 0 0/22px 22px,
+    linear-gradient(#5739b50b 1px, transparent 1px) 0 0/22px 22px,
+    linear-gradient(105deg, #e2dbff, #ffefc9);
+  color: #211e37;
+}
+.examBanner p {
+  margin-top: 12px;
+  max-width: 515px;
+  color: #4d4963;
+}
+.examBanner img {
+  width: 33%;
+  max-width: 310px;
+}
+.examCols,
+.doing,
+.exSide,
+.examAnswers,
+.resultCard,
+.auditGame,
+.vitalGrid,
+.flexWindows,
+.flexSettings,
+#lengths,
+#numberGrid {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  align-items: start;
+}
+.exSide,
+.examAnswers {
+  grid-template-columns: minmax(0, 1fr);
+}
+.examPanel,
+.explain,
+#labBody {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(20px, 2.5vw, 32px);
+}
+.examPanel h2,
+.explain summary {
+  letter-spacing: -0.025em;
+}
+.examPanel p,
+.explain p {
+  margin: 9px 0 18px;
+}
+.examPanel .examNote {
+  margin: 14px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+.examField,
+.flexSettings label,
+.examCount legend,
+.timeChoice,
+.examTop,
+.answerRow,
+.legend,
+.reviewtop label,
+.historyList a,
+.levelList button,
+.toolPicker a,
+#numberGrid button,
+#flag {
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+.examField,
+.flexSettings label {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.examField select,
+.flexSettings select {
+  width: 100%;
+  display: block;
+  margin-top: 7px;
+  min-height: 48px;
+  font-size: 1rem;
+}
+.examField svg,
+.flexSettings svg {
+  position: absolute;
+  right: 14px;
+  bottom: 16px;
+  pointer-events: none;
+}
+.examCount {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 20px 0;
+}
+.examCount legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+#lengths,
+.flexSettings,
+.vitalGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.ujian input,
+#labBody input {
+  accent-color: var(--purple);
+}
+.ujian label {
+  cursor: pointer;
+}
+#lengths label,
+.answerRow,
+.levelList button,
+.toolPicker a {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+}
+#lengths label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 5px;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+.ujian input:is([type='radio'], [type='checkbox']) {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin: 0;
+  cursor: pointer;
+}
+#lengths label:hover,
+.answerRow:hover,
+.levelList button:hover,
+.toolPicker a:hover,
+#numberGrid button:hover {
+  border-color: var(--fg);
+  background: var(--soft);
+}
+#lengths label:has(:checked),
+.answerRow:has(:checked),
+.levelList [aria-current],
+.toolPicker a[aria-current] {
+  border-color: var(--fg);
+  color: var(--fg);
+  background: var(--lilac);
+}
+.timeChoice {
+  align-items: flex-start;
+  padding: 18px 0 24px;
+  border-top: 1px solid var(--line);
+}
+.timeChoice input {
+  transform: translateY(3px);
+}
+.timeChoice small,
+.historyList small {
+  display: block;
+  font-weight: 500;
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+#startExam,
+#submitExam {
+  width: 100%;
+}
+.today {
+  background: var(--soft);
+  border-color: var(--lilac);
+}
+.today h3 {
+  margin-top: 10px;
+}
+.history p {
+  margin-bottom: 0;
+}
+.historyList {
+  max-height: 265px;
+  overflow: auto;
+  margin: 14px -5px 0;
+  padding: 0 5px;
+}
+.historyList a {
+  padding: 13px 5px;
+  border-top: 1px solid var(--line);
+}
+.historyList a:hover,
+.historyList a strong {
+  color: var(--fg);
+}
+.historyList strong {
+  border-radius: 10px;
+  padding: 7px;
+  min-width: 46px;
+  text-align: center;
+  background: var(--lilac);
+}
+/* Sesi, nomor soal dan pembahasan */
+.examTop {
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.examTop a,
+#flag {
+  color: var(--fg);
+}
+.examTimer,
+#flag {
+  font-variant-numeric: tabular-nums;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--base);
+  font-size: 0.88rem;
+}
+.examTimer.urgent,
+.incorrect {
+  color: var(--error);
+}
+.doing {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 31%);
+}
+.currentline,
+.moveRow,
+.reviewtop,
+.flexTitle,
+.labBottom {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#flag[aria-pressed='true'] {
+  color: #764605;
+  background: #fff0c4;
+}
+#question:focus {
+  outline: none;
+}
+#question .topicline {
+  margin: 24px 0 8px;
+  font-size: 0.92rem;
+}
+#prompt {
+  font-size: clamp(1.12rem, 2vw, 1.38rem);
+  line-height: 1.5;
+}
+.examAnswers {
+  margin-top: 22px;
+  gap: 10px;
+}
+.answerRow {
+  font-weight: 600;
+  padding: 15px 18px;
+  gap: 13px;
+}
+.numInput input {
+  font-size: 1rem;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--base);
+  width: min(235px, 75%);
+}
+.inputNote {
+  min-height: 38px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 8px 0 4px;
+}
+.moveRow {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+#numberGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+  margin: 20px auto 15px;
+}
+#numberGrid button {
+  position: relative;
+  height: 42px;
+  background: var(--base);
+  border-radius: 10px;
+  color: var(--muted);
+}
+#numberGrid button.filled,
+.legend span:first-child:before {
+  background: var(--purple);
+  color: white;
+}
+#numberGrid button[aria-current],
+#numberGrid button:hover {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+#numberGrid button.flag:after,
+.legend span:before {
+  content: '';
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 4px;
+  background: #ffbd46;
+}
+#numberGrid button.flag:after {
+  position: absolute;
+  top: -3px;
+  right: -2px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+}
+.legend {
+  font-size: 0.83rem;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.legend span {
+  gap: 6px;
+}
+.resultCard {
+  grid-template-columns: auto minmax(0, 1fr) minmax(220px, 26%);
+  gap: 28px;
+  align-items: center;
+  background: var(--soft);
+}
+.resultCard h1 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  margin-top: 5px;
+}
+.scoreRing {
+  width: 150px;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(closest-side, var(--surface) 83%, transparent 84%),
+    conic-gradient(var(--purple) var(--score), var(--line) 0);
+  border-radius: 50%;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.scoreRing strong {
+  font-size: 2.7rem;
+  letter-spacing: -0.05em;
+  color: var(--fg);
+  line-height: 1.2;
+}
+.topicStats > div {
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+  padding: 6px 0;
+}
+.topicStats > div:last-child {
+  border: none;
+}
+.reviewtop {
+  margin: 32px 0 20px;
+}
+.explain {
+  padding: 20px 24px;
+  margin-bottom: 14px;
+}
+.explain summary {
+  font-weight: 700;
+  line-height: 1.6;
+}
+.explain summary span {
+  margin-right: 6px;
+}
+.explain p {
+  margin: 12px 0;
+}
+.explain strong {
+  color: var(--ink);
+}
+.correct,
+.auditReason strong {
+  color: var(--success);
+}
+
+/* Lab interaktif */
+.toolPicker,
+.levelList {
+  flex-wrap: wrap;
+  margin: 0 0 22px;
+}
+.levelList {
+  margin: 18px 0;
+}
+.toolPicker a,
+.levelList button {
+  padding: 9px 15px;
+}
+.flexTitle span,
+.labBottom,
+.labIntro {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.flexWindows,
+.auditGame {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.flexWindows,
+.flexSettings,
+.vitalGrid {
+  margin: 22px 0;
+}
+.flexWindows h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+.shapeArea,
+.auditMock {
+  border-radius: 16px;
+  padding: 18px;
+  background-color: var(--base);
+  background-image: radial-gradient(var(--line) 1.4px, transparent 1.4px);
+  background-size: 15px 15px;
+}
+.shapeArea {
+  display: flex;
+  gap: 8px;
+  height: 218px;
+}
+#yourShapes {
+  background-color: var(--soft);
+  box-shadow: inset 0 0 0 2px var(--lilac);
+}
+.shapeArea i {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 2px solid #2e2241;
+  background: #a385ff;
+  border-radius: 50%;
+}
+.shapeArea i:nth-child(2) {
+  border-radius: 8px;
+  background: #58d4ac;
+}
+.shapeArea i:last-child {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: #2e2241;
+  border: none;
+  border-radius: 0;
+}
+.shapeArea i:last-child:after {
+  content: '';
+  display: block;
+  background: #ff927c;
+  height: 100%;
+  clip-path: polygon(50% 10%, 92% 95%, 8% 95%);
+}
+.labBottom {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 26px;
+}
+.auditGame {
+  align-items: stretch;
+}
+.auditMock {
+  display: grid;
+  place-items: center;
+  background-color: var(--lilac);
+}
+.paperForm {
+  width: min(100%, 350px);
+  padding: 24px;
+  border-radius: 18px;
+  background: white;
+  color: #232034;
+  box-shadow: 0 10px 27px #30215f15;
+}
+.paperForm .sub {
+  color: #6943cb;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+.paperForm h2 {
+  font-size: 1.45rem;
+  margin: 6px 0 18px;
+}
+.auditPart {
+  display: block;
+  text-align: left;
+  font-size: 0.95rem;
+  min-height: 32px;
+  border-radius: 6px;
+  margin: 5px 0;
+  padding: 4px 2px;
+}
+.auditPart:hover,
+.auditPart[aria-pressed='true'] {
+  outline: 2px dashed #7253e5;
+  outline-offset: 2px;
+}
+.p0,
+.p0 span,
+.p0 b {
+  display: block;
+  width: 100%;
+}
+.p0 span {
+  border: 1px solid #8a889a;
+  border-radius: 7px;
+  padding: 10px;
+  color: #686574;
+}
+.p0 b {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+.p1 {
+  color: #b52d53;
+}
+.p3 {
+  color: #c4c4c4;
+  font-weight: 700;
+  margin: 10px 0 14px;
+}
+.p3.fixed {
+  color: #252138;
+}
+.p4 {
+  background: #603ae1;
+  border-radius: 8px;
+  color: white;
+  padding: 1px 12px;
+  text-align: center;
+  font-weight: 700;
+}
+.p4.fixed {
+  width: 100%;
+  min-height: 46px;
+}
+.auditGame .examPanel h2 {
+  margin: 10px 0;
+}
+.auditReason:not(:empty) {
+  margin: 20px 0;
+}
+.auditReason .try-link,
+.vitalGrid .try-link {
+  display: flex;
+  width: fit-content;
+  margin-top: 18px;
+}
+.labIntro {
+  max-width: 720px;
+  margin: 12px 0 22px;
+  font-size: 1rem;
+}
+.vitalGrid .examPanel {
+  padding: 20px;
+}
+.vitalGrid .between {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vitalGrid output {
+  display: block;
+  font-size: 1.65rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.vitalGrid input {
+  width: 100%;
+  min-height: 32px;
+  cursor: pointer;
+  margin: 5px 0;
+}
+.vitalGrid small {
+  display: block;
+  color: var(--muted);
+}
+.rating {
+  color: var(--success);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+.rating[data-rating='1'] {
+  color: var(--note);
+}
+.rating[data-rating='2'] {
+  color: var(--error);
+}
+.analysisBar {
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--soft);
+  font-weight: 650;
+}
+@media (max-width: 1080px) {
+  .eksplorasi .exnav a {
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  .resultCard {
+    gap: 18px;
+  }
+  .examField select,
+  .flexSettings select {
+    padding-left: 10px;
+  }
+}
+@media (max-width: 980px) {
+  .eksplorasi .exnav svg {
+    display: none;
+  }
+  .resultCard {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .topicStats {
+    grid-column: 1/-1;
+  }
+  .examCols {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  .doing {
+    grid-template-columns: minmax(0, 1fr) 274px;
+    gap: 14px;
+  }
+  .questionMap {
+    padding: 16px;
+  }
+  .auditGame {
+    gap: 14px;
+  }
+  .vitalGrid .examPanel {
+    padding: 14px;
+  }
+}
+@media (max-width: 800px) {
+  .examCols,
+  .doing,
+  .auditGame,
+  .vitalGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .examBanner {
+    padding: 24px;
+    gap: 3px;
+  }
+  .examBanner h1 {
+    font-size: 1.9rem;
+  }
+  .examBanner img {
+    width: 29%;
+  }
+  .exSide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #numberGrid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+  .shapeArea {
+    height: 187px;
+    padding: 12px;
+  }
+  .flexWindows {
+    gap: 10px;
+  }
+  .flexSettings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vitalGrid .examPanel {
+    padding: 18px;
+  }
+  .toolPicker {
+    gap: 8px;
+  }
+  .toolPicker a {
+    font-size: 0.86rem;
+    padding: 8px 11px;
+  }
+}
+@media (max-width: 650px) {
+  .eksplorasi .exnav {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+  .eksplorasi .exnav a {
+    padding: 10px 2px;
+    justify-content: center;
+    font-size: 0.85rem;
+  }
+  .libraryTabs {
+    width: 100%;
+    margin-bottom: 18px;
+  }
+  .examBanner {
+    display: block;
+    margin-bottom: 16px;
+  }
+  .examBanner img {
+    display: none;
+  }
+  .examBanner p {
+    font-size: 0.96rem;
+  }
+  .examPanel,
+  .explain,
+  #labBody {
+    padding: 17px;
+    border-radius: 16px;
+  }
+  .examCols,
+  .exSide,
+  .doing {
+    gap: 15px;
+  }
+  .exSide,
+  .resultCard,
+  .flexSettings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scoreRing {
+    width: 116px;
+    justify-self: center;
+  }
+  .scoreRing strong {
+    font-size: 2rem;
+  }
+  #numberGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #lengths {
+    gap: 6px;
+  }
+  #lengths label {
+    font-size: 0.87rem;
+    gap: 4px;
+  }
+  .answerRow {
+    padding: 12px;
+    gap: 9px;
+  }
+  .examTop,
+  .examTimer,
+  #flag {
+    font-size: 0.83rem;
+    gap: 5px;
+  }
+  .examTimer,
+  #flag {
+    padding: 7px 9px;
+  }
+  .labBottom .actions {
+    gap: 8px;
+  }
+  .labBottom .btn,
+  .moveRow .btn {
+    font-size: 0.84rem;
+    padding: 10px;
+  }
+  .shapeArea {
+    padding: 8px;
+    height: 166px;
+  }
+  .shapeArea i {
+    width: clamp(22px, 6.3vw, 34px);
+    height: clamp(22px, 6.3vw, 34px);
+  }
+  .flexWindows h3 {
+    font-size: 0.88rem;
+  }
+  .levelList {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .levelList button {
+    padding: 9px 3px;
+    font-size: 0.84rem;
+    justify-content: center;
+    gap: 3px;
+  }
+  .auditMock {
+    padding: 12px;
+  }
+  .paperForm {
+    padding: 17px;
+  }
+  .toolPicker {
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 400px) {
+  .examPanel,
+  #labBody {
+    padding: 14px;
+  }
+  .moveRow {
+    gap: 5px;
+  }
+  .moveRow .btn {
+    font-size: 0.8rem;
+    padding: 8px;
+  }
+  .examTop {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .eksplorasi .exnav a {
+    font-size: 0.8rem;
+  }
+  #lengths label {
+    font-size: 0.8rem;
+  }
+}
+
+.examPanel progress {
+  width: 100%;
+  display: block;
+}
+.questionMap h3 {
+  font-size: 1.15rem;
+}
+.examPanel progress + .actions {
+  margin-top: 14px;
+}

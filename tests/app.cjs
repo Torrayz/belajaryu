@@ -62,7 +62,7 @@ function picture() {
   );
 }
 picture();
-count('.mod', 12);
+count('.mod', 15);
 q('.bookmark').click();
 assert.equal(state.saved.length, 1);
 q('#fav').click();
@@ -81,18 +81,19 @@ q('#mode').click();
 assert.equal(d.documentElement.dataset.mode, 'gelap');
 q('#mode').click();
 q('#profil').click();
-count('.results a', 12);
+count('.results a', 15);
 q('#search').click();
 q('dialog input').value = 'kartu';
 q('dialog input').oninput();
 assert(q('.results a'));
 go('#glosarium');
-count('#items article', 100);
+count('#items article', 110);
 go('#referensi');
-count('#items article', 66);
-console.log('Navigation, 12 cards, filters, bookmarks, themes, search, glossary, links OK');
-assert.equal(new Set(sources.map((r) => r.url)).size, 66);
-assert.equal(lessons.length, 36);
+count('#items article', 92);
+console.log('Navigation, 15 cards, filters, bookmarks, themes, search, glossary, links OK');
+assert.equal(new Set(sources.map((r) => r.url)).size, 92);
+assert.equal(new Set(sources.map((r) => r.id)).size, 92);
+assert.equal(lessons.length, 45);
 for (const l of lessons) {
   assert(labs.some((lab) => lab.id === l.lab));
   assert(briefs[l.brief]);
@@ -114,9 +115,9 @@ for (const l of lessons) {
   }
   assert(q('.practice a').href.includes(l.lab));
 }
-assert.equal(state.passed.length, 36);
+assert.equal(state.passed.length, 45);
 assert.equal(new Set(lessons.map((l) => l.board).filter(Boolean)).size, 19);
-console.log('All lessons, 36 quizzes, briefs and 19 image boards OK');
+console.log('All lessons, 45 quizzes, briefs and 19 image boards OK');
 assert.equal(contrast({ color: 'rgb(0, 0, 0)', backgroundColor: 'rgb(255, 255, 255)' }), 21);
 for (const lab of labs) {
   go('#playground/' + lab.id);
@@ -230,7 +231,7 @@ postcss.parse(small).walkDecls('font-size', (decl) => {
 for (const f of ['style.css', 'interaksi.css']) postcss.parse(file(f));
 go('#belajar');
 q('[data-cat="Lanjutan"]').click();
-count('.mod', 3);
+count('.mod', 6);
 go('#eksplorasi/pilih');
 count('.variant', 2);
 for (let i = 0; i < api.cases.length; i++) {

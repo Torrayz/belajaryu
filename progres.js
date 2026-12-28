@@ -4,6 +4,8 @@ function readProgress(input) {
   const list = (key, ok) => (Array.isArray(input[key]) ? [...new Set(input[key].filter(ok))] : []);
   const lessonId = (n) => Number.isInteger(n) && n >= 0 && n < lessons.length;
   const data = {
+    exam: loadExams(input.exam),
+    lab: readLab(input.lab),
     passed: list('passed', lessonId),
     saved: list('saved', (n) => Number.isInteger(n) && n >= 0 && n < modules.length),
     labs: list('labs', (id) => labs.some((l) => l.id === id && l.controls.length)),
@@ -83,7 +85,7 @@ function bindStudy() {
       const next = readProgress(raw.data);
       show(
         'Pulihkan progres?',
-        `<p>Cadangan berisi ${next.passed.length} materi dan ${next.labs.length} latihan selesai. Jika dilanjutkan, catatan, draf, dan progres di browser ini akan diganti.</p><div class="actions"><button class="btn alt slim" id="cancelRestore">Batal</button><button id="confirmRestore" class="btn primary slim">Pulihkan</button></div>`,
+        `<p>Cadangan berisi ${next.passed.length} materi, ${next.labs.length} latihan CSS, dan ${next.exam.history.length} hasil ujian. Jika dilanjutkan, catatan, draf, sesi ujian, dan progres di browser ini akan diganti.</p><div class="actions"><button class="btn alt slim" id="cancelRestore">Batal</button><button id="confirmRestore" class="btn primary slim">Pulihkan</button></div>`,
       );
       $('#cancelRestore').onclick = profile;
       $('#confirmRestore').onclick = () => {

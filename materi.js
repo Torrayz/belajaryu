@@ -42,7 +42,7 @@ function lesson(
   const options = [bad1, bad2],
     answer = [
       1, 0, 2, 1, 2, 0, 2, 0, 1, 0, 1, 2, 1, 0, 1, 2, 0, 2, 0, 2, 1, 2, 1, 0, 1, 2, 0, 2, 0, 1, 0, 2, 1,
-      1, 0, 2,
+      1, 0, 2, 2, 0, 1, 2, 1, 0, 1, 2, 0,
     ][id];
   options.splice(answer, 0, good);
   lessons.push({
@@ -111,7 +111,7 @@ lesson(
   2,
   130,
   'flex',
-  'S04 flex froggy',
+  'S04 flex mdn-flex-practice froggy',
   'Pilih susunan dengan melihat hubungan antarisi. Satu kolom cocok untuk bacaan berurutan. Split layout mempertemukan dua bagian. Grid seragam memudahkan perbandingan. Bento memberi porsi lebih luas pada item penting, sementara masonry membiarkan tinggi item bervariasi.',
   'Flexbox cocok untuk satu arah utama seperti deretan kategori. Aktifkan display: flex pada induk. justify-content membagi ruang pada sumbu utama, align-items mengatur sumbu silang. Ketika flex-direction berubah dari row ke column, arah kedua sumbu ikut berubah.',
   'Coba ratakan kumpulan label ke tengah, lalu ubah arah menjadi kolom. Amati perbedaan sumbu utama sebelum dan sesudahnya.',
@@ -141,7 +141,7 @@ lesson(
   16,
   507,
   'grid',
-  'grid garden S04',
+  'grid mdn-grid-practice garden S04',
   'Grid membagi ruang menjadi baris dan kolom. Pada induk dengan display: grid, aturan grid-template-columns: repeat(3, 1fr) membagi sisa ruang menjadi tiga bagian yang setara jika ukuran minimum isi memungkinkan. Pakai minmax(0, 1fr) saat teks panjang perlu dibungkus.',
   'Untuk jumlah kolom adaptif, coba repeat(auto-fit, minmax(min(100%, 12rem), 1fr)). Browser memasukkan sebanyak mungkin kolom yang muat, lalu membagikan ruang tersisa. Pastikan urutan asli HTML tetap masuk akal saat konten kembali menjadi satu kolom.',
   'Buat tiga kolom sejajar, lalu coba dua kolom. Ubah jarak antarpetak dan bandingkan seberapa mudah judul setiap petak dipindai.',
