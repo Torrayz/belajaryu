@@ -2,11 +2,9 @@
 
 Belajar UI/UX dan CSS dalam bahasa Indonesia. Pilih materi, coba perubahan di Playground, lalu uji pemahamanmu lewat soal kasus, potongan kode, dan perhitungan.
 
-[Unduh RuangUI untuk belajar offline](https://github.com/Torrayz/belajaryu/raw/refs/heads/main/ruangui-offline.zip)
-
 ## Mulai belajar
 
-Ekstrak ZIP, lalu buka `RuangUI/index.html` di browser modern. Jika sudah mengkloning repositori ini, buka `index.html` di direktori utama. Semua aset inti ada di repositori. Tautan ke dokumentasi luar memerlukan internet.
+Buka RuangUI di browser modern. Pilih modul atau mulai dari Eksplorasi.
 
 | Bagian | Yang bisa kamu lakukan |
 | --- | --- |
@@ -37,7 +35,7 @@ Ujian ditujukan untuk latihan mandiri. Kunci jawaban dan pemeriksa ada di JavaSc
 
 ## Pengembangan
 
-RuangUI adalah situs statis. Untuk hosting, sajikan `index.html`, semua berkas JavaScript dan CSS di direktori utama, direktori `assets/`, serta `ruangui-offline.zip`. Rute memakai fragmen URL seperti `#ujian`, `#eksplorasi/lab/flex` dan `#playground/responsif`.
+RuangUI adalah situs statis. Untuk hosting, sajikan `index.html`, semua berkas JavaScript dan CSS di direktori utama, serta direktori `assets/`. Rute memakai fragmen URL seperti `#ujian`, `#eksplorasi/lab/flex` dan `#playground/responsif`.
 
 | Berkas | Peran |
 | --- | --- |
@@ -51,14 +49,13 @@ RuangUI adalah situs statis. Untuk hosting, sajikan `index.html`, semua berkas J
 
 Pertahankan urutan ID materi, soal, dan opsi lama agar hasil serta cadangan lama tetap sesuai. Tambahkan modul berisi tiga pelajaran di akhir dan cek keterkaitan soal, sumber, serta latihan. Pemeriksa latihan menilai kriteria tertulis. Uji kualitas desain secara menyeluruh bersama pengguna.
 
-### Pengujian dan paket offline
+### Pengujian
 
-Gunakan Node.js 20 atau lebih baru untuk tes dan Python 3 untuk menyusun ulang ZIP.
+Gunakan Node.js 20 atau lebih baru untuk tes.
 
 ```sh
 npm ci
 npm test
-npm run offline
 ```
 
 Tes memakai jsdom dan PostCSS untuk memeriksa navigasi, solusi CSS, kontrol visual, eksplorasi, semua soal ujian, hitung mundur, pemulihan sesi, ekspor, dan penyimpanan. Simulator Core Web Vitals menggunakan data contoh. Pengukuran performa situs sesungguhnya memerlukan alat seperti PageSpeed Insights.

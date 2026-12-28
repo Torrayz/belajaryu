@@ -107,7 +107,7 @@ function header(tab) {
     $('#mode').focus();
   };
   $('footer').innerHTML =
-    `${brand}<span>Diadaptasi dari Panduan Visual UI & Frontend untuk Torrayz.</span>${location.protocol === 'file:' ? '<a href="#referensi">Sumber belajar</a>' : '<a href="ruangui-offline.zip" download>Unduh versi offline</a>'}`;
+    `${brand}<span>Diadaptasi dari Panduan Visual UI & Frontend untuk Torrayz.</span><a href="#referensi">Sumber belajar</a>`;
 }
 function profile() {
   show(

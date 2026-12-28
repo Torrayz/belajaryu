@@ -6,3 +6,6 @@ coverage/
 .openai/
 playwright-report/
 test-results/
+
+# Hindari membagikan arsip aplikasi
+*.zip
